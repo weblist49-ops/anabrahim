@@ -7,9 +7,17 @@ import IptvNbr from "./components/IptvNbr/page";
 
 import Maxvi from "./components/Maxvi/page";
 import Play from "./components/Play/page";
+
+
+import Ara from "./components/Ara/page";
+import Faq from "./components/Faq/page";
+import From from "./components/From/page";
+import Footer from "./components/Footer/page";
+// import Webtrix from "./components/Webtrix/page";
 export default function Home() {
   return (
    <main>
+     <div>
      <Haeder />
      <Badey  />
      <Iptv />
@@ -18,11 +26,19 @@ export default function Home() {
 
      <Maxvi />
      <Play />
-     
-     
+     <Ara />
+     <Faq  />
+     <From  />
+     <Footer />
+     {/* <Webtrix /> */}
+   </div>
+
 
 
      
    </main>
+
+
+
   );
 }

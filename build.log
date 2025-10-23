@@ -1,0 +1,54 @@
+
+> maxtv-frond@0.1.0 build
+> next build
+
+ ⚠ Warning: Found multiple lockfiles. Selecting /Users/mac/Desktop/package-lock.json.
+   Consider removing the lockfiles at:
+   * /Users/mac/Desktop/next-maxtv/maxtv-frond/package-lock.json
+
+   ▲ Next.js 15.4.7
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 6.0s
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/24) ...
+   Generating static pages (6/24) 
+   Generating static pages (12/24) 
+   Generating static pages (18/24) 
+ ✓ Generating static pages (24/24)
+   Finalizing page optimization ...
+   Collecting build traces ...
+   Exporting (0/3) ...
+ ✓ Exporting (3/3)
+
+Route (app)                                 Size  First Load JS
+┌ ○ /                                    17.3 kB         233 kB
+├ ○ /_not-found                            993 B         101 kB
+├ ○ /acconet/user                        7.29 kB         113 kB
+├ ○ /admin                               75.7 kB         182 kB
+├ ○ /blog                                7.95 kB         144 kB
+├ ○ /components/Ara                      2.18 kB         102 kB
+├ ○ /components/Badey                      179 B         191 kB
+├ ○ /components/Faq                      2.94 kB         139 kB
+├ ○ /components/Footer                     135 B         100 kB
+├ ○ /components/From                       135 B         100 kB
+├ ○ /components/Haeder                   2.22 kB         151 kB
+├ ○ /components/Iptv                       162 B         103 kB
+├ ○ /components/IptvNbr                  1.44 kB         146 kB
+├ ○ /components/Maxtv                    1.76 kB         146 kB
+├ ○ /components/Maxvi                    4.48 kB         168 kB
+├ ○ /components/Navber                   4.21 kB         140 kB
+├ ○ /components/Play                       135 B         100 kB
+├ ○ /contact                             16.2 kB         197 kB
+├ ○ /dashboard/user/login                1.76 kB         102 kB
+├ ○ /instalacion                         8.38 kB         144 kB
+└ ○ /pricing                               10 kB         146 kB
++ First Load JS shared by all            99.8 kB
+  ├ chunks/4bd1b696-602635ee57868870.js  54.1 kB
+  ├ chunks/5964-098a4beaf39a9651.js      43.6 kB
+  └ other shared chunks (total)          2.04 kB
+
+
+○  (Static)  prerendered as static content
+

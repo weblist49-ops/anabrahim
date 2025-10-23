@@ -1,11 +1,12 @@
 "use client";
 import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 
 const faqs = [
   {
     question: "How long does it take to build a website?",
     answer:
-      "The timeline for building a website depends on its complexity and specific requirements. On averageю We’ll provide a detailed timeline during the initial consultation to ensure clear expectations.",
+      "The timeline for building a website depends on its complexity and specific requirements. On average. We’ll provide a detailed timeline during the initial consultation to ensure clear expectations.",
   },
   {
     question: "Do you offer custom websites or use templates?",
@@ -36,11 +37,60 @@ export default function Faq() {
     setOpenIndex(openIndex === index ? null : index);
   };
 
+  // Animation variants
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1
+      }
+    }
+  };
+
+  const itemVariants = {
+    hidden: { y: 20, opacity: 0 },
+    visible: {
+      y: 0,
+      opacity: 1,
+      transition: {
+        duration: 0.5,
+        ease: "easeOut"
+      }
+    }
+  };
+
+  const answerVariants = {
+    hidden: { height: 0, opacity: 0 },
+    visible: {
+      height: "auto",
+      opacity: 1,
+      transition: {
+        duration: 0.3,
+        ease: "easeOut"
+      }
+    },
+    exit: {
+      height: 0,
+      opacity: 0,
+      transition: {
+        duration: 0.2,
+        ease: "easeIn"
+      }
+    }
+  };
+
   return (
     <div className="w-screen p-[60px] md:p-[100px] px-[30px] md:px-[130px] h-full">
       <div className="flex flex-col md:flex-row gap-[60px] md:gap-[200px]">
         {/* Left text */}
-        <div className="space-y-6">
+        <motion.div 
+          className="space-y-6"
+          initial={{ opacity: 0, x: -50 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.7, ease: "easeOut" }}
+        >
           <h1 className="text-[80px] md:text-[144px] text-black font-bold">
             FAQ.
           </h1>
@@ -48,33 +98,58 @@ export default function Faq() {
             Got questions? We’ve got answers. Here’s everything you need to know
             about working with us.
           </p>
-        </div>
+        </motion.div>
 
         {/* FAQ List */}
-        <div className="w-full md:w-[758px] space-y-4">
+        <motion.div 
+          className="w-full md:w-[758px] space-y-4"
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-50px" }}
+        >
           {faqs.map((faq, index) => (
-            <div
+            <motion.div
               key={index}
-              className="border-b border-gray-200 pb-4 cursor-pointer"
+              variants={itemVariants}
+              className="border-b border-gray-200 pb-4 cursor-pointer overflow-hidden"
               onClick={() => toggleFaq(index)}
             >
               {/* Question */}
-              <div className="flex justify-between items-center">
+              <motion.div 
+                className="flex justify-between items-center"
+                whileHover={{ x: 5 }}
+                transition={{ duration: 0.2 }}
+              >
                 <h1 className="text-[18px] font-medium text-black">
                   {faq.question}
                 </h1>
-                <div className="bg-black w-[18px] h-[18px] rounded-full flex items-center justify-center text-white text-xs">
+                <motion.div 
+                  className="bg-black w-[18px] h-[18px] rounded-full flex items-center justify-center text-white text-xs"
+                  animate={{ rotate: openIndex === index ? 180 : 0 }}
+                  transition={{ duration: 0.3 }}
+                >
                   {openIndex === index ? "-" : "+"}
-                </div>
-              </div>
+                </motion.div>
+              </motion.div>
 
               {/* Answer */}
-              {openIndex === index && (
-                <p className="mt-3 text-[15px] text-gray-700">{faq.answer}</p>
-              )}
-            </div>
+              <AnimatePresence>
+                {openIndex === index && (
+                  <motion.p 
+                    className="mt-3 text-[15px] text-gray-700 overflow-hidden"
+                    variants={answerVariants}
+                    initial="hidden"
+                    animate="visible"
+                    exit="exit"
+                  >
+                    {faq.answer}
+                  </motion.p>
+                )}
+              </AnimatePresence>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </div>
   );

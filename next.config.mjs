@@ -1,13 +1,16 @@
 // next.config.mjs
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-    reactStrictMode: true,
-  
-    // For `next export`
-    output: 'export',
-    images: { unoptimized: true }, // required if you use <Image />
-    trailingSlash: true,           // optional but often useful for static hosting
-  };
-  
-  export default nextConfig;
-  
+  reactStrictMode: true,
+
+  // ✅ هذا هو اللي كيبدل "next export"
+  output: 'export',
+
+  // ✅ ضروري إلى كنت كستعمل <Image />
+  images: { unoptimized: true },
+
+  // ✅ باش ما تكونش مشاكل فـ hosting static
+  trailingSlash: true,
+};
+
+export default nextConfig;
